@@ -33,16 +33,17 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
   }
 
   const diseaseNameInput = validatedFields.data.diseaseName;
-  // Capitalize the first letter of the disease name
-  const diseaseName = diseaseNameInput.charAt(0).toUpperCase() + diseaseNameInput.slice(1).toLowerCase();
+  // API expects lowercase disease name in URL
+  const diseaseNameForApi = diseaseNameInput.toLowerCase();
+  const displayDiseaseName = diseaseNameInput.charAt(0).toUpperCase() + diseaseNameInput.slice(1).toLowerCase();
 
 
   try {
-    const response = await axios.get(`https://disease-info-api.vercel.app/diseases/${diseaseName}`);
+    const response = await axios.get(`https://disease-info-api.vercel.app/diseases/${diseaseNameForApi}`);
     
     if (response.status !== 200 || !response.data) {
        return {
-        error: `Could not find information for "${diseaseName}". Please check the spelling or try another disease.`,
+        error: `Could not find information for "${displayDiseaseName}". Please check the spelling or try another disease.`,
         diseaseInfo: null,
       };
     }
@@ -57,7 +58,7 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {
        return {
-        error: `Could not find information for "${diseaseName}". Please check the spelling or try another disease.`,
+        error: `Could not find information for "${displayDiseaseName}". The API only supports a limited set of diseases. Please try: Malaria, Cholera, Typhoid, Diabetes, Influenza, Tuberculosis, Pneumonia, Bronchitis, Asthma, or Hypertension.`,
         diseaseInfo: null,
       };
     }

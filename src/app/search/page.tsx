@@ -122,7 +122,7 @@ export default function SearchPage() {
             <div className="text-center py-10">
               <Stethoscope className="mx-auto h-12 w-12 text-muted-foreground" />
               <p className="mt-4 text-muted-foreground">
-                Your search results will appear here.
+                Your search results will appear here. Try searching for "Malaria" or "Diabetes".
               </p>
             </div>
           )}
