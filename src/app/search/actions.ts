@@ -32,9 +32,9 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
     };
   }
 
-  let diseaseName = validatedFields.data.diseaseName;
+  const diseaseNameInput = validatedFields.data.diseaseName;
   // Capitalize the first letter of the disease name
-  diseaseName = diseaseName.charAt(0).toUpperCase() + diseaseName.slice(1).toLowerCase();
+  const diseaseName = diseaseNameInput.charAt(0).toUpperCase() + diseaseNameInput.slice(1).toLowerCase();
 
 
   try {
