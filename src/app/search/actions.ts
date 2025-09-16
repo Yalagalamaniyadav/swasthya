@@ -32,7 +32,10 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
     };
   }
 
-  const diseaseName = validatedFields.data.diseaseName;
+  let diseaseName = validatedFields.data.diseaseName;
+  // Capitalize the first letter of the disease name
+  diseaseName = diseaseName.charAt(0).toUpperCase() + diseaseName.slice(1).toLowerCase();
+
 
   try {
     const response = await axios.get(`https://disease-info-api.vercel.app/diseases/${diseaseName}`);
