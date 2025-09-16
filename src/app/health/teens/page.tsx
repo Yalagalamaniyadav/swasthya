@@ -1,10 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Brain, Dumbbell, MessageSquare, ScreenShare, Watch } from "lucide-react";
 import Image from "next/image";
 
 export default function TeensHealthPage() {
-  const pageImage = PlaceHolderImages.find(p => p.id === 'teens-health');
 
   const tips = [
     {
@@ -40,19 +38,6 @@ export default function TeensHealthPage() {
         <h1 className="text-4xl md:text-5xl font-bold font-headline">Teen Health Hub</h1>
         <p className="text-lg text-muted-foreground mt-2">Guidance for navigating the teen years with health and confidence.</p>
       </div>
-
-      {pageImage && (
-        <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-xl">
-          <Image
-            src={pageImage.imageUrl}
-            alt={pageImage.description}
-            fill
-            className="object-cover"
-            data-ai-hint={pageImage.imageHint}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-        </div>
-      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {tips.map((tip, index) => (

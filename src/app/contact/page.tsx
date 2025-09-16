@@ -18,7 +18,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 
 const formSchema = z.object({
@@ -29,7 +28,6 @@ const formSchema = z.object({
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const contactImage = PlaceHolderImages.find((p) => p.id === 'contact-us');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -66,17 +64,6 @@ export default function ContactPage() {
            <p className="text-lg text-muted-foreground mb-8">
              Have a question or feedback? We'd love to hear from you.
            </p>
-           {contactImage && (
-             <div className="relative w-full h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
-                <Image
-                  src={contactImage.imageUrl}
-                  alt={contactImage.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={contactImage.imageHint}
-                />
-             </div>
-           )}
         </div>
 
         <Card className="w-full max-w-lg shadow-xl">

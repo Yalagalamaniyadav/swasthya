@@ -4,10 +4,11 @@ import { useFormState, useFormStatus } from "react-dom";
 import { handleSearch } from "./actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertTriangle, Search, Stethoscope } from "lucide-react";
+import { AlertTriangle, Search, Stethoscope, Pill, ShieldCheck, ListChecks } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Separator } from "@/components/ui/separator";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -20,7 +21,7 @@ function SubmitButton() {
 }
 
 export default function SearchPage() {
-  const initialState = { diseaseInfo: "", error: null };
+  const initialState = { diseaseInfo: null, error: null };
   const [state, formAction] = useFormState(handleSearch, initialState);
   const { pending } = useFormStatus();
 
@@ -41,6 +42,7 @@ export default function SearchPage() {
               placeholder="e.g., Influenza, Diabetes"
               required
               className="flex-grow"
+              autoComplete="off"
             />
             <SubmitButton />
           </div>
@@ -56,6 +58,11 @@ export default function SearchPage() {
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-3/4" />
+                <div className="pt-4 space-y-2">
+                  <Skeleton className="h-6 w-1/4" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-5/6" />
+                </div>
               </CardContent>
             </Card>
           )}
@@ -73,12 +80,38 @@ export default function SearchPage() {
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <Stethoscope className="h-6 w-6 text-primary"/>
-                  <CardTitle className="font-headline text-2xl">Disease Information</CardTitle>
+                  <CardTitle className="font-headline text-3xl">{state.diseaseInfo.name}</CardTitle>
                 </div>
+                <CardDescription className="pt-2 text-lg">{state.diseaseInfo.description}</CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="prose prose-blue max-w-none text-foreground whitespace-pre-wrap font-body">
-                  {state.diseaseInfo}
+              <CardContent className="space-y-6">
+                <Separator />
+                <div>
+                  <h3 className="font-headline text-xl font-semibold flex items-center gap-2 mb-3">
+                    <Pill className="h-5 w-5 text-primary" />
+                    Causes
+                  </h3>
+                  <p className="text-muted-foreground font-body">{state.diseaseInfo.causes}</p>
+                </div>
+
+                <div>
+                  <h3 className="font-headline text-xl font-semibold flex items-center gap-2 mb-3">
+                    <ListChecks className="h-5 w-5 text-primary" />
+                    Symptoms
+                  </h3>
+                  <ul className="list-disc list-inside space-y-1 text-muted-foreground font-body">
+                    {state.diseaseInfo.symptoms.map((symptom, i) => <li key={i}>{symptom}</li>)}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-headline text-xl font-semibold flex items-center gap-2 mb-3">
+                    <ShieldCheck className="h-5 w-5 text-primary" />
+                    Precautions
+                  </h3>
+                   <ul className="list-disc list-inside space-y-1 text-muted-foreground font-body">
+                    {state.diseaseInfo.precautions.map((precaution, i) => <li key={i}>{precaution}</li>)}
+                  </ul>
                 </div>
               </CardContent>
             </Card>

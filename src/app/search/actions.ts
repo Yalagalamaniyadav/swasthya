@@ -1,14 +1,22 @@
 "use server";
 
-import { getDiseaseInformation } from "@/ai/flows/disease-information";
 import { z } from "zod";
+import axios from "axios";
 
 const searchSchema = z.object({
   diseaseName: z.string().min(2, "Disease name must be at least 2 characters long."),
 });
 
+type DiseaseInfo = {
+  name: string;
+  description: string;
+  causes: string;
+  symptoms: string[];
+  precautions: string[];
+};
+
 type SearchState = {
-  diseaseInfo?: string;
+  diseaseInfo?: DiseaseInfo | null;
   error?: string | null;
 };
 
@@ -20,31 +28,40 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
   if (!validatedFields.success) {
     return {
       error: validatedFields.error.flatten().fieldErrors.diseaseName?.[0],
-      diseaseInfo: "",
+      diseaseInfo: null,
     };
   }
 
-  try {
-    const result = await getDiseaseInformation({
-      diseaseName: validatedFields.data.diseaseName,
-    });
+  const diseaseName = validatedFields.data.diseaseName;
 
-    if (!result || !result.diseaseInfo) {
-      return {
-        error: "Could not retrieve information for this disease. Please try another search.",
-        diseaseInfo: "",
+  try {
+    const response = await axios.get(`https://disease-info-api.vercel.app/diseases/${diseaseName}`);
+    
+    if (response.status !== 200 || !response.data) {
+       return {
+        error: `Could not find information for "${diseaseName}". Please check the spelling or try another disease.`,
+        diseaseInfo: null,
       };
     }
     
+    const diseaseData: DiseaseInfo = response.data;
+
     return {
-      diseaseInfo: result.diseaseInfo,
+      diseaseInfo: diseaseData,
       error: null,
     };
+
   } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+       return {
+        error: `Could not find information for "${diseaseName}". Please check the spelling or try another disease.`,
+        diseaseInfo: null,
+      };
+    }
     console.error("Error fetching disease information:", error);
     return {
       error: "An unexpected error occurred. Please try again later.",
-      diseaseInfo: "",
+      diseaseInfo: null,
     };
   }
 }
