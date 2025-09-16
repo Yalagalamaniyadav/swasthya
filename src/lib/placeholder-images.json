@@ -1,3 +1,35 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant image of a diverse group of people exercising outdoors.",
+      "imageUrl": "https://picsum.photos/seed/health1/1200/600",
+      "imageHint": "people fitness"
+    },
+    {
+      "id": "children-health",
+      "description": "A cheerful image of children playing happily.",
+      "imageUrl": "https://picsum.photos/seed/health2/800/400",
+      "imageHint": "children playing"
+    },
+    {
+      "id": "teens-health",
+      "description": "A group of teenagers socialising and smiling.",
+      "imageUrl": "https://picsum.photos/seed/health3/800/400",
+      "imageHint": "teenagers friends"
+    },
+    {
+      "id": "elderly-health",
+      "description": "An elderly couple enjoying a walk in a park.",
+      "imageUrl": "https://picsum.photos/seed/health4/800/400",
+      "imageHint": "elderly couple"
+    },
+    {
+      "id": "contact-us",
+      "description": "A modern and clean office setting.",
+      "imageUrl": "https://picsum.photos/seed/health5/800/400",
+      "imageHint": "office contact"
+    }
+  ]
 }
