@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { searchDisease } from "@/ai/flows/search-disease-flow";
+import type { SearchDiseaseInput } from "@/ai/schemas/search-disease-schemas";
 
 const searchSchema = z.object({
   diseaseName: z.string().min(2, "Disease name must be at least 2 characters long."),
@@ -35,7 +36,7 @@ export async function handleSearch(prevState: SearchState, formData: FormData): 
   const diseaseNameInput = validatedFields.data.diseaseName;
 
   try {
-    const diseaseInfo = await searchDisease({ disease: diseaseNameInput });
+    const diseaseInfo = await searchDisease({ disease: diseaseNameInput } as SearchDiseaseInput);
     
     if (!diseaseInfo.isDisease) {
        return {

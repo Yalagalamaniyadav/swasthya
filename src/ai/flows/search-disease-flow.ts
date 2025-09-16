@@ -3,27 +3,10 @@
  * @fileOverview A Genkit flow for searching disease information.
  *
  * - searchDisease - A function that returns information about a given disease.
- * - SearchDiseaseInput - The input type for the searchDisease function.
- * - SearchDiseaseOutput - The return type for the searchDisease function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-export const SearchDiseaseInputSchema = z.object({
-  disease: z.string().describe('The name of the disease to search for.'),
-});
-export type SearchDiseaseInput = z.infer<typeof SearchDiseaseInputSchema>;
-
-export const SearchDiseaseOutputSchema = z.object({
-  isDisease: z.boolean().describe("Whether the input is a recognized disease or not."),
-  name: z.string().describe('The common name of the disease.'),
-  description: z.string().describe('A brief description of the disease.'),
-  causes: z.string().describe('The common causes of the disease.'),
-  symptoms: z.array(z.string()).describe('A list of common symptoms.'),
-  precautions: z.array(z.string()).describe('A list of common precautions or preventive measures.'),
-});
-export type SearchDiseaseOutput = z.infer<typeof SearchDiseaseOutputSchema>;
+import { SearchDiseaseInputSchema, SearchDiseaseOutputSchema, type SearchDiseaseInput, type SearchDiseaseOutput } from '@/ai/schemas/search-disease-schemas';
 
 const searchPrompt = ai.definePrompt({
   name: 'searchDiseasePrompt',
@@ -39,7 +22,7 @@ const searchPrompt = ai.definePrompt({
   `,
 });
 
-export const searchDiseaseFlow = ai.defineFlow(
+const searchDiseaseFlow = ai.defineFlow(
   {
     name: 'searchDiseaseFlow',
     inputSchema: SearchDiseaseInputSchema,
